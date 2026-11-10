@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f3">
+  <meta name="description" content="A little birthday world made with love.">
+  <title>A little world for you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261110-7">
+  <link rel="stylesheet" href="animations.css?v=20261110-7">
+  <link rel="stylesheet" href="site-polish.css?v=20261110-7">
+  <link rel="stylesheet" href="carousel.css?v=1">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <main id="locked" class="locked-screen">
+    <div class="lock-orbit orbit-one"></div><div class="lock-orbit orbit-two"></div>
+    <div class="lock-content">
+      <div class="eyebrow"><span class="sparkle">✦</span> A little something for you <span class="sparkle">✦</span></div>
+      <div class="lock-heart" aria-hidden="true">♡</div>
+      <p class="script lock-prelude">For my favorite person</p>
+      <h1>Our little world<br><em>opens soon.</em></h1>
+      <p class="lock-message" id="lock-message">Every second brings me closer to celebrating you, my cupcake with cream, sprinkles, and a cherry on top 🧁💖 My gur-wali rasmalai, my babe, my baby, my boo-boo—you make my world sweeter than milk-with-carrot or amlaa-kari-pataa juice ever could. Your little birthday world is almost ready, my love. ♡</p>
+      <div class="countdown" role="timer" aria-live="off" aria-label="Time remaining until the birthday">
+        <div><span id="days">00</span><small>days</small></div><b>:</b>
+        <div><span id="hours">00</span><small>hours</small></div><b>:</b>
+        <div><span id="minutes">00</span><small>minutes</small></div><b>:</b>
+        <div><span id="seconds">00</span><small>seconds</small></div>
+      </div>
+      <p class="lock-foot">Can’t wait to hug you, my baby ♡</p>
+    </div>
+    <div class="petal-field" aria-hidden="true"></div>
+  </main>
+
+  <div id="birthday-site" class="site-shell" hidden>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Back to the beginning"><span class="brand-mark">♡</span><span>for my love</span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="#letter">A letter</a><a href="#answers">Your questions</a><a href="#story">Our story</a><a href="#gallery">Photos</a><a href="#soundtrack">Our songs</a><a href="#wishes">Birthday wishes</a>
+      </nav>
+      <span class="header-date" id="header-date"></span>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="hero-sparkles" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>·</i></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="sparkle">✦</span> Today is all about you <span class="sparkle">✦</span></p>
+        <h1>Happy birthday,<br><em id="hero-name">my love</em></h1>
+        <p class="hero-text">I made you a little place full of the things I love most: your smile, our memories, and all the songs that feel like us.</p>
+        <a class="button button-primary" href="#letter">Come inside <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="A couple watching the sunset together by the river">
+        <figure class="cover-frame">
+          <img class="cover-photo" src="assets/cover.jpg" alt="An illustrated couple sitting together by a river at sunset, with a Better Together note">
+          <figcaption class="cover-caption"><span>OUR LITTLE WORLD</span><span>♡</span><span>BETTER TOGETHER</span></figcaption>
+        </figure>
+        <span class="cover-sparkle sparkle-a" aria-hidden="true">✦</span><span class="cover-sparkle sparkle-b" aria-hidden="true">✧</span>
+      </div>
+      <a class="scroll-note" href="#letter">SCROLL A LITTLE <span>↓</span></a>
+    </section>
+
+    <div class="love-ribbon" aria-label="A little love note"><div class="ribbon-track"><span>YOU + ME</span><b>✦</b><span>MY FAVORITE PLOT TWIST</span><b>♡</b><span>STILL GET BUTTERFLIES</span><b>✦</b><span>YOU + ME</span><b>♡</b><span>MY FAVORITE PLOT TWIST</span><b>✦</b><span>STILL GET BUTTERFLIES</span><b>♡</b></div></div>
+
+    <section class="letter section-pad" id="letter">
+      <div class="section-kicker">01 <span>—</span> FROM MY HEART</div>
+      <div class="letter-layout">
+        <div class="section-heading"><p class="script">A little note</p><h2>To the one who<br><em>makes life lovely.</em></h2><p class="subcopy">Some things are too big for a text, so I gave them a whole page.</p></div>
+        <article class="letter-card">
+          <div class="letter-top"><span>MY DEAREST <span id="letter-name">LOVE</span>,</span><span class="letter-stamp">♡</span></div>
+          <div id="letter-content" class="letter-content collapsed">
+            <p>Happy birthday to my favorite person. Somehow, every ordinary day gets a little brighter when you’re in it. Your laugh is still my favorite sound, and being loved by you is my favorite feeling.</p>
+            <p>I hope this next trip around the sun brings you the same joy, comfort, and magic you bring into my life. Thank you for being exactly who you are—and for letting me be by your side.</p>
+            <p>Here’s to all the little moments still waiting for us. I love you more than all the words I could fit on this page.</p>
+            <p class="signature">Always yours,<br><em id="signature-name">Your person</em> ♡</p>
+          </div>
+          <button id="letter-toggle" class="text-button" aria-expanded="false">Read my letter <span>↓</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="answers section-pad" id="answers">
+      <div class="section-kicker">02 <span>—</span> THINGS I WANT YOU TO KNOW</div>
+      <div class="answers-intro"><p class="script">You asked, my heart answered</p><h2>A few questions,<br><em>all my honest answers.</em></h2><p class="subcopy">Tap each little envelope. These are some things I want you to know, Motu. ♡</p></div>
+      <div id="answers-list" class="answers-list"></div>
+      <p class="answers-signoff">No perfect words, just <em>my whole heart.</em> ♡</p>
+    </section>
+
+    <section class="story section-pad" id="story">
+      <div class="section-kicker">03 <span>—</span> THE BEST PLOT TWIST</div>
+      <div class="story-intro"><p class="script">Once upon our time</p><h2>My favorite story<br><em>is the one with you.</em></h2><p class="subcopy">A few little scenes from the story I never want to stop telling.</p></div>
+      <div id="timeline" class="timeline"></div>
+      <p class="timeline-note">And the best part? <em>We’re still writing it.</em></p>
+    </section>
+
+    <section class="gallery section-pad" id="gallery">
+      <div class="section-kicker">04 <span>—</span> SNAPSHOTS OF US</div>
+      <div class="gallery-intro"><p class="script">Frames I keep close</p><h2>Little moments,<br><em>big feelings.</em></h2></div>
+      <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Photo gallery" tabindex="0">
+        <div class="carousel-track"><figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4"><img src="assets/gallery/photo-1.svg" alt="Dummy photo 1: Sunset walks" loading="lazy"><figcaption>Sunset walks <span>♡</span></figcaption></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4"><img src="assets/gallery/photo-2.svg" alt="Dummy photo 2: Late night chai" loading="lazy"><figcaption>Late night chai <span>♡</span></figcaption></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4"><img src="assets/gallery/photo-3.svg" alt="Dummy photo 3: Road trips" loading="lazy"><figcaption>Road trips <span>♡</span></figcaption></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4"><img src="assets/gallery/photo-4.svg" alt="Dummy photo 4: Lazy Sundays" loading="lazy"><figcaption>Lazy Sundays <span>♡</span></figcaption></figure></div>
+        <button type="button" class="car-btn car-prev" aria-label="Previous photo">‹</button>
+        <button type="button" class="car-btn car-next" aria-label="Next photo">›</button>
+        <div class="car-dots"><button type="button" class="dot" aria-label="Go to photo 1"></button><button type="button" class="dot" aria-label="Go to photo 2"></button><button type="button" class="dot" aria-label="Go to photo 3"></button><button type="button" class="dot" aria-label="Go to photo 4"></button></div>
+      </div>
+    </section>
+
+    <section class="soundtrack section-pad" id="soundtrack">
+      <div class="music-deco deco-left" aria-hidden="true">♪</div><div class="music-deco deco-right" aria-hidden="true">♫</div>
+      <div class="section-kicker">05 <span>—</span> PYAAR FM · JUST FOR YOU</div>
+      <div class="music-heading"><p class="script">A little radio for my favorite person</p><h2>Now tuning in:<br><em>our kind of love.</em></h2><p class="subcopy">Your birthday radio is on. Pick a song and let it play right here with us.</p></div>
+      <div class="record-deck" aria-hidden="true"><div class="record-player"><div class="record-label"><span>FOR<br>YOU</span><i>♡</i></div></div><div class="record-arm"></div><div class="player-caption">PYAAR FM <span>♡</span> your love-song station</div></div>
+      <div class="music-player" aria-label="Birthday music player">
+        <div class="player-now"><span class="live-dot"></span><span class="player-label">ON THE DECK</span><span id="now-playing" aria-live="polite">Choose a song to load ♡</span></div>
+        <div id="music-placeholder" class="music-placeholder"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Pick a song to load it here,<br>then press play inside the player.</span></div>
+        <iframe id="music-frame" title="Pyaar FM Spotify song player" hidden loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div id="song-list" class="song-list"></div>
+      <p class="music-note">Choose a track, then press play in the player. Music stays quiet until you do ♡</p>
+    </section>
+
+    <section class="wishes section-pad" id="wishes">
+      <div class="wish-stars" aria-hidden="true">✧　·　✦　·　✧</div>
+      <div class="section-kicker">06 <span>—</span> ONE MORE THING</div>
+      <p class="script">Make a wish, birthday girl</p>
+      <h2>May your year be as<br><em>wonderful as you are.</em></h2>
+      <p class="wish-copy">Here’s to more belly laughs, slow mornings, spontaneous plans, favorite songs, and a lifetime of choosing each other.</p>
+      <button id="surprise-button" class="button button-light" aria-haspopup="dialog" aria-controls="love-dialog"><span aria-hidden="true">✉</span> Open my little letter <span>♡</span></button>
+      <div id="confetti" class="confetti" aria-hidden="true"></div>
+      <dialog id="love-dialog" class="love-dialog" aria-labelledby="love-dialog-title">
+        <article class="love-letter-shell">
+          <button id="love-dialog-close" class="love-dialog-close" type="button" aria-label="Close the birthday letter">×</button>
+          <div class="letter-envelope-top" aria-hidden="true"><span class="envelope-seal">♡</span></div>
+          <p class="script love-letter-kicker">A little letter, sealed with love</p>
+          <h3 id="love-dialog-title">For my favorite person</h3>
+          <div id="surprise-message" class="surprise-message"></div>
+          <p class="love-letter-signoff">All my love,<br><em id="surprise-signature">Tomato</em> ♡</p>
+        </article>
+      </dialog>
+    </section>
+    <footer><span>Made with all my love</span><span class="footer-heart">♥</span><span id="footer-name">just for you</span></footer>
+  </div>
+  <script src="app.js?v=20261110-7"></script>
+  <script src="carousel.js?v=1"></script>
+</body>
+</html>

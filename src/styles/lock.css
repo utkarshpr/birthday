@@ -1,0 +1,59 @@
+/* ===== Night-sky lock screen ===== */
+.lock-night { --mx: 50%; --my: 40%; background: radial-gradient(ellipse at 50% 30%, #2a1233 0%, #170b24 55%, #0b0614 100%); color: #f6e7ee; overflow: hidden; isolation: isolate; }
+.lock-night::before, .lock-night::after { display: none; }
+.lock-night ~ .grain, .grain { mix-blend-mode: soft-light; }
+
+/* Drifting aurora glows */
+.aurora { position: absolute; z-index: 0; border-radius: 50%; filter: blur(70px); opacity: .55; pointer-events: none; will-change: transform; }
+.aurora-a { width: 55vmax; height: 55vmax; left: -15vmax; top: -18vmax; background: radial-gradient(circle, #c0306a 0%, transparent 65%); animation: aurora-a 18s ease-in-out infinite alternate; }
+.aurora-b { width: 50vmax; height: 50vmax; right: -16vmax; top: 10vmax; background: radial-gradient(circle, #6a3bd1 0%, transparent 65%); animation: aurora-b 22s ease-in-out infinite alternate; }
+.aurora-c { width: 45vmax; height: 45vmax; left: 20vmax; bottom: -24vmax; background: radial-gradient(circle, #e0707a 0%, transparent 65%); opacity: .4; animation: aurora-a 26s ease-in-out infinite alternate-reverse; }
+@keyframes aurora-a { to { transform: translate(12vmax, 8vmax) scale(1.2); } }
+@keyframes aurora-b { to { transform: translate(-14vmax, -6vmax) scale(1.15); } }
+
+/* Twinkling stars */
+.starfield { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.starfield i { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; box-shadow: 0 0 6px #fff9; opacity: .2; animation: twinkle var(--d) ease-in-out var(--delay) infinite; }
+@keyframes twinkle { 50% { opacity: 1; transform: scale(1.5); } }
+
+/* Cursor spotlight */
+.lock-spotlight { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(420px circle at var(--mx) var(--my), #ff7aa826, transparent 70%); }
+
+/* Rising petals recoloured for the night */
+.lock-night .petal-field { z-index: 1; }
+.lock-night .petal { color: #ff9ab8; text-shadow: 0 0 10px #ff6f9d99; opacity: .55; }
+
+/* Content */
+.lock-night .lock-content { z-index: 2; }
+.lock-night .eyebrow { color: #f0a9c0; }
+.lock-night .sparkle { color: #ffd9a0; text-shadow: 0 0 10px #ffc47a; }
+.lock-night .lock-heart { color: #ff7da6; filter: drop-shadow(0 0 22px #ff4f8bcc) drop-shadow(0 0 48px #ff4f8b66); }
+.lock-night .lock-prelude { color: #ffb3c9; }
+.lock-night h1 { color: #fff4f7; text-shadow: 0 6px 40px #00000055; }
+.lock-night h1 em { background: linear-gradient(100deg, #ff8fb1, #ffd0a8, #ff8fb1, #c9a0ff); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; animation: shimmer 6s linear infinite; }
+@keyframes shimmer { to { background-position: 250% 0; } }
+.lock-night .lock-message { color: #dcc5d3; }
+.lock-night .lock-foot { color: #c9a9ba; }
+
+/* Glass countdown tiles with a glowing border */
+.lock-night .countdown div { position: relative; background: linear-gradient(160deg, #ffffff1c, #ffffff08); border: 1px solid #ffffff26; box-shadow: 0 16px 40px #0006, inset 0 1px #ffffff2e, 0 0 36px #ff5f9a1f; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.lock-night .countdown div::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: conic-gradient(from var(--a, 0deg), transparent 0 70%, #ff8fb1 85%, transparent); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin-border 6s linear infinite; pointer-events: none; }
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes spin-border { to { --a: 360deg; } }
+.lock-night .countdown span { color: #fff; text-shadow: 0 0 22px #ff7da699; font-variant-numeric: tabular-nums; }
+.lock-night .countdown small { color: #e3b9cb; }
+.tick { animation: tick .55s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes tick { from { opacity: 0; transform: translateY(-40%) scale(.9); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora, .starfield i, .lock-night h1 em, .lock-night .countdown div::before, .tick { animation: none; }
+  .starfield i { opacity: .6; }
+}
+
+/* Message broken into short, staggered lines */
+.lock-night .lock-message { max-width: 560px; display: grid; gap: 12px; margin: 4px 0 6px; }
+.lock-night .lock-message p { margin: 0; font-size: clamp(14px, 1.7vw, 16.5px); line-height: 1.7; text-wrap: balance; animation: line-in .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.35s + var(--i, 0) * .35s); }
+.lock-night .lock-message p:first-child { font: italic clamp(19px, 2.6vw, 25px)/1.45 var(--serif); color: #ffe3ec; }
+.lock-night .lock-message p:last-child { color: #f0a9c0; font-style: italic; }
+@keyframes line-in { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } }
+@media (prefers-reduced-motion: reduce) { .lock-night .lock-message p { animation: none; } }
