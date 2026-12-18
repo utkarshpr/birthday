@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { CONFIG } from "../config";
+import WaitingPage from "./WaitingPage";
 
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -48,11 +49,13 @@ export default function LockScreen({ countdown }) {
             ))}
           </div>
           <p className="lock-foot">Can’t wait to hug you, my baby ♡</p>
+          <a className="scroll-hint" href="#while-you-wait">Scroll, there’s more ↓</a>
         </div>
         <div className="petal-field" aria-hidden="true">
           {petals.map((p, i) => <span key={i} className="petal" style={p.style}>{p.glyph}</span>)}
         </div>
       </main>
+      <WaitingPage />
     </>
   );
 }

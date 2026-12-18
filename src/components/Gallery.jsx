@@ -37,8 +37,8 @@ export default function Gallery() {
       >
         <div className="carousel-track" style={{ transform: `translateX(-${index * 100}%)` }}>
           {slides.map((s, i) => (
-            <figure className="slide" key={s.src} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`} aria-hidden={i !== index}>
-              <img src={s.src} alt={s.alt} loading={i === 0 ? "eager" : "lazy"} decoding="async" draggable="false"
+            <figure className="slide" style={{ "--bg": `url(${s.src})` }} key={s.src} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`} aria-hidden={i !== index}>
+              <img src={s.src} alt={s.alt} loading="eager" decoding="async" draggable="false"
                 onClick={() => { if (!dragged.current) setPhoto(s); }} />
               <figcaption>{s.caption} <span>♡</span></figcaption>
             </figure>

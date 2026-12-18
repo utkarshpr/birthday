@@ -57,3 +57,78 @@
 .lock-night .lock-message p:last-child { color: #f0a9c0; font-style: italic; }
 @keyframes line-in { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } }
 @media (prefers-reduced-motion: reduce) { .lock-night .lock-message p { animation: none; } }
+
+/* ===== Cute daytime theme (delete this block to get the night sky back) ===== */
+.lock-night { background: radial-gradient(ellipse at 50% 30%, #fffefa 0%, #fff3f1 55%, #fbdfe4 100%); color: #5b263e; }
+.lock-night .aurora { opacity: .35; }
+.lock-night .aurora-a { background: radial-gradient(circle, #ffb3c7 0%, transparent 65%); }
+.lock-night .aurora-b { background: radial-gradient(circle, #e3ccff 0%, transparent 65%); }
+.lock-night .aurora-c { background: radial-gradient(circle, #ffd9ae 0%, transparent 65%); }
+.lock-night .starfield i { background: #f0b45a; box-shadow: 0 0 6px #f0b45a99; }
+.lock-night .lock-spotlight { background: radial-gradient(420px circle at var(--mx) var(--my), #ff8fb12e, transparent 70%); }
+.lock-night .petal { color: #e8587a; text-shadow: none; opacity: .5; }
+.lock-night .eyebrow, .lock-night .lock-prelude { color: #c0536f; }
+.lock-night .sparkle { color: #e8b04a; text-shadow: none; }
+.lock-night .lock-heart { color: #e8587a; filter: drop-shadow(0 8px 18px #e8587a55); }
+.lock-night h1 { color: #5b263e; text-shadow: none; }
+.lock-night h1 em { background-image: linear-gradient(100deg, #d9527a, #f08a7a, #d9527a, #a86bc9); }
+.lock-night .lock-message { color: #7a4a5e; }
+.lock-night .lock-message p:first-child { color: #8c2f55; }
+.lock-night .lock-message p:last-child { color: #c0536f; }
+.lock-night .lock-foot { color: #a5607a; }
+.lock-night .countdown div { background: #ffffffd9; border: 1.5px solid #f6b8c6; border-radius: 26px; box-shadow: 0 14px 30px #c0536f22; }
+.lock-night .countdown div::after { content: "♡"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); color: #e8587a; font-size: 18px; background: #fff; border-radius: 50%; width: 24px; height: 24px; line-height: 24px; }
+.lock-night .countdown span { color: #8c2f55; text-shadow: none; }
+.lock-night .countdown small { color: #c0536f; }
+
+/* Scrollable "while you wait" content under the countdown */
+.waiting { background: linear-gradient(#fbdfe4, #fff8f3 18%, #fff3f1); color: #5b263e; text-align: center; padding: 30px 20px 70px; display: grid; gap: 64px; }
+.waiting section { width: min(100%, 620px); margin: 0 auto; }
+.waiting .script { font-size: 1.9rem; margin: 0 0 18px; color: #c0536f; }
+.wait-card { background: #fff; border: 1.5px solid #f6b8c6; border-radius: 24px; padding: 26px 22px; box-shadow: 0 14px 30px #c0536f1f; }
+.wait-card p { font: italic 1.35rem/1.5 var(--serif); margin: 10px 0; color: #8c2f55; }
+.wait-card small { color: #a5607a; }
+.wait-tag { font-size: .7rem; letter-spacing: .18em; color: #c0536f; }
+.hug-btn { font-size: 4.2rem; line-height: 1; width: 130px; height: 130px; border-radius: 50%; border: 1.5px solid #f6b8c6; background: #fff; cursor: pointer; box-shadow: 0 14px 30px #c0536f22; }
+.hug-btn span { display: block; animation: squeeze .5s; }
+@keyframes squeeze { 40% { transform: scale(1.25) rotate(-6deg); } }
+.wait-todos { list-style: none; margin: 0 auto; padding: 0; max-width: 420px; display: grid; gap: 10px; text-align: left; }
+.wait-todos label { display: flex; gap: 12px; align-items: center; padding: 13px 18px; background: #fff; border: 1.5px solid #f6b8c6; border-radius: 16px; cursor: pointer; }
+.wait-todos input { accent-color: #e8587a; width: 18px; height: 18px; }
+.wait-todos .is-done { opacity: .6; text-decoration: line-through; }
+.wait-hint { color: #a5607a; margin-top: 16px; }
+.wait-end { font: italic 1.25rem/1.7 var(--serif); margin: 0; color: #8c2f55; }
+.scroll-hint { display: inline-block; margin-top: 10px; color: #c0536f; text-decoration: none; font-size: .85rem; animation: bob 1.8s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(6px); } }
+.env-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; margin-top: 16px; }
+.env-grid button { display: grid; justify-items: center; gap: 2px; padding: 10px 4px; border-radius: 14px; border: 1.5px solid #f6b8c6; background: #fff; color: #8c2f55; font: inherit; cursor: pointer; }
+.env-grid button span { font-size: 1.3rem; }
+.env-grid button:disabled { opacity: .45; cursor: default; }
+.env-grid .is-on { background: #fde3e9; border-color: #e8587a; }
+.food-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.food-row input { flex: 1 1 200px; padding: 12px 16px; border-radius: 999px; border: 1.5px solid #f6b8c6; font: inherit; color: #5b263e; background: #fff; }
+.coupons { display: grid; gap: 12px; }
+.coupon { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; text-align: left; background: #fff; border: 2px dashed #e8939f; border-radius: 16px; }
+.coupon button, .coupon a { flex: none; padding: 8px 16px; border-radius: 999px; border: 0; background: #c0536f; color: #fff; font: inherit; text-decoration: none; cursor: pointer; }
+.coupon.locked { opacity: .55; }
+.waiting audio { width: min(100%, 420px); }
+
+/* Glass heart jar */
+.jar2 { position: relative; display: block; width: 220px; margin: 6px auto 0; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; }
+.jar2-lid { display: block; width: 130px; height: 30px; margin: 0 auto; border-radius: 10px 10px 4px 4px; background: linear-gradient(#e9c48f, #c99a5e); box-shadow: inset 0 3px #fff6, 0 3px 6px #60394722; position: relative; z-index: 2; }
+.jar2-ribbon { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); font-size: 40px; z-index: 3; }
+.jar2-glass { display: block; position: relative; height: 250px; margin-top: -2px; border-radius: 40px 40px 70px 70px; border: 3px solid #fff; background: linear-gradient(120deg, #ffffffcc, #ffe3ea66 45%, #ffffffaa); box-shadow: 0 0 0 2px #f6b8c6, 0 22px 40px #c0536f33, inset 0 -18px 30px #e8587a1f; overflow: hidden; }
+.jar2-glass::after { content: ""; position: absolute; top: 22px; left: 16px; width: 18px; height: 160px; border-radius: 20px; background: linear-gradient(#fff, #fff0); transform: rotate(4deg); }
+.jar2-hearts { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-wrap: wrap-reverse; justify-content: center; font-size: 30px; line-height: .82; }
+.jar2-hearts span { display: inline-block; rotate: var(--r); text-shadow: 0 2px 4px #60394733; animation: heart-in .7s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes heart-in { from { opacity: 0; translate: 0 -160px; } }
+.jar2-label { position: absolute; left: 50%; top: 56px; transform: translateX(-50%) rotate(-3deg); padding: 8px 18px; border-radius: 10px; background: #fffdf8; border: 1.5px dashed #e8939f; color: #8c2f55; font: italic 1rem/1.3 var(--serif); white-space: nowrap; box-shadow: 0 6px 14px #60394722; }
+.jar2-label b { font-size: 1.35rem; }
+.jar2.shaking { animation: shake .5s 2; }
+.jar2.shaking .jar2-hearts span { animation: heart-jump .6s ease both; }
+@keyframes heart-jump { 45% { translate: 0 -34px; rotate: 180deg; } }
+.jar2-spark { position: absolute; font-style: normal; color: #e8b04a; animation: twinkle 2.2s ease-in-out infinite; }
+.jar2-spark.s0 { left: -14px; top: 80px; font-size: 20px; } .jar2-spark.s1 { right: -10px; top: 40px; font-size: 26px; animation-delay: .7s; } .jar2-spark.s2 { right: -18px; bottom: 50px; animation-delay: 1.4s; }
+.jar2-bar { width: 220px; height: 8px; margin: 16px auto 0; border-radius: 99px; background: #f6b8c655; overflow: hidden; }
+.jar2-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff8fab, #c0536f); }
+@media (prefers-reduced-motion: reduce) { .jar2-hearts span, .jar2.shaking, .jar2-spark { animation: none; } }

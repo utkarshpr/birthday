@@ -13,3 +13,9 @@
   for = "/assets/*.jpg"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# "/home" is the main page of the single-page app.
+[[redirects]]
+  from = "/home"
+  to = "/index.html"
+  status = 200
